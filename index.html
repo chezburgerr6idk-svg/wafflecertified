@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WAFFLECERTIFIED</title>
+    <style>
+        body {
+            background: #101827;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #e1b95c;
+        }
+
+        #chat {
+            max-width: 500px;
+            margin: auto;
+            background: #263349;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        #messages {
+            height: 300px;
+            overflow-y: auto;
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 70%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        button {
+            padding: 12px;
+            background: #e1b95c;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>WAFFLECERTIFIED 🧇</h1>
+    <p>AI STATUS: ONLINE</p>
+
+    <div id="chat">
+        <div id="messages"></div>
+
+        <input id="input" placeholder="Type something...">
+        <button onclick="sendMessage()">SEND</button>
+    </div>
+
+    <script>
+        function sendMessage() {
+            let input = document.getElementById("input");
+            let message = input.value;
+
+            if (message === "") return;
+
+            let messages = document.getElementById("messages");
+
+            messages.innerHTML += "<p><b>You:</b> " + message + "</p>";
+
+            let reply = "I'm still learning!";
+
+            if (message.toLowerCase().includes("hello")) {
+                reply = "Hello there!";
+            } else if (message.toLowerCase().includes("waffle")) {
+                reply = "WAFFLES!!!";
+            } else if (message.toLowerCase().includes("how are you")) {
+                reply = "I'm running smoothly!";
+            }
+
+            messages.innerHTML += "<p><b>WAFFLECERTIFIED:</b> " + reply + "</p>";
+
+            input.value = "";
+            messages.scrollTop = messages.scrollHeight;
+        }
+    </script>
+
+</body>
+</html>
